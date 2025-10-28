@@ -1,4 +1,5 @@
 from flask import Flask, render_template, request
+from scripts.infix import *
 
 app = Flask(__name__)
 
@@ -38,6 +39,15 @@ def triangle_area():
         height = float(request.form.get('height', 0))
         area = 0.5 * base * height
     return render_template('triangle.html', result=area)
+
+@app.route('/postfix', methods=['GET', 'POST'])
+def postfix():
+    postfix = None
+    if request.method == 'POST':
+        infix = request.form.get('infix', '')
+        if infix:
+            postfix = str(get_postfix(infix))
+    return render_template('postfix.html', result=postfix)
 
 if __name__ == "__main__":
     app.run(debug=True)
