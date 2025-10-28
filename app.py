@@ -46,7 +46,10 @@ def postfix():
     if request.method == 'POST':
         infix = request.form.get('infix', '')
         if infix:
-            postfix = str(get_postfix(infix))
+            try:
+                postfix = str(get_postfix(infix))
+            except ValueError as v:
+                postfix = v
     return render_template('postfix.html', result=postfix)
 
 if __name__ == "__main__":
